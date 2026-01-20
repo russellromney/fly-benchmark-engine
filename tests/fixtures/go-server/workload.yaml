@@ -1,0 +1,14 @@
+protocol: http
+duration: 10s
+rate_per_client: 100
+connections_per_client: 1
+
+operations:
+  - name: fast
+    method: GET
+    path: /
+    weight: 70
+  - name: slow
+    method: GET
+    path: /slow
+    weight: 30

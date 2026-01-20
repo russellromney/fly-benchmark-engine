@@ -1,0 +1,33 @@
+# Redis RESP Protocol TCP Benchmark
+# This workload tests a Redis server using TCP with CRLF framing (RESP protocol)
+#
+# Usage:
+#   fly-bench run --target localhost:6379 --workload examples/redis/workload-tcp.yaml
+
+protocol: tcp
+duration: 30s
+rate_per_client: 1000
+connections_per_client: 10
+
+# Redis RESP protocol uses CRLF framing
+framing:
+  type: crlf
+
+operations:
+  # GET operation - retrieve a key
+  - name: get-key
+    send: "*2\r\n$3\r\nGET\r\n$6\r\nmykey-{{random:8}}\r\n"
+    expect_pattern: "^(\\$-1\\r\\n|\\$\\d+\\r\\n.*\\r\\n)"
+    weight: 70
+
+  # SET operation - set a key with random value
+  - name: set-key
+    send: "*3\r\n$3\r\nSET\r\n$6\r\nmykey-{{random:8}}\r\n$16\r\n{{random:16}}\r\n"
+    expect: "+OK\r\n"
+    weight: 20
+
+  # PING operation - check if server is alive
+  - name: ping
+    send: "*1\r\n$4\r\nPING\r\n"
+    expect: "+PONG\r\n"
+    weight: 10

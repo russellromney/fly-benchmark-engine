@@ -1,0 +1,18 @@
+# Workload configuration for HTTP benchmark
+protocol: http
+duration: 30s
+rate_per_client: 100      # 100 requests per second
+connections_per_client: 10
+
+operations:
+  # Primary operation: GET the default nginx page
+  - name: get-index
+    method: GET
+    path: /
+    weight: 80
+
+  # Secondary operation: HEAD request (faster, just headers)
+  - name: head-index
+    method: HEAD
+    path: /
+    weight: 20

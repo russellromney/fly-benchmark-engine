@@ -1,0 +1,13 @@
+# Topology configuration for single-region benchmark
+name: single-region-iad
+
+machines:
+  # Server machine runs nginx
+  - name: nginx-server
+    role: server
+    region: iad          # Virginia, US
+    cpu: 1
+    memory_mb: 256
+
+# Note: In Phase 1, the workload runs from the same machine where
+# fly-bench is executed. Multi-region client deployment comes in Phase 2.

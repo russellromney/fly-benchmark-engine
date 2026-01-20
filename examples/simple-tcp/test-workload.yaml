@@ -1,0 +1,14 @@
+# Simple test workload for quick verification
+protocol: tcp
+duration: 3s
+rate_per_client: 10
+connections_per_client: 2
+
+framing:
+  type: newline
+
+operations:
+  - name: echo-test
+    send: "TEST\n"
+    expect: "TEST\n"
+    weight: 100

@@ -1,0 +1,25 @@
+name: test-pool
+app: fly-bench-test-pool
+organization: personal
+
+defaults:
+  cpu: 1
+  memory_mb: 256
+  auto_stop: true
+
+machines:
+  # Large machine for server
+  - name: iad-lg
+    region: iad
+    cpu: 2
+    memory_mb: 512
+
+  # Client machines in different regions
+  - name: iad-sm
+    region: iad
+
+  - name: fra-sm
+    region: fra
+
+  - name: nrt-sm
+    region: nrt

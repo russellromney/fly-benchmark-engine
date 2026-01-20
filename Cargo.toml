@@ -1,0 +1,57 @@
+[package]
+name = "fly-benchmark-engine"
+version = "0.2.16"
+edition = "2021"
+authors = ["Russell Romney <russellromney@gmail.com>"]
+description = "Distributed benchmarking framework for testing systems under realistic network conditions"
+license = "Apache-2.0"
+repository = "https://github.com/russellromney/fly-benchmark-engine"
+readme = "README.md"
+keywords = ["benchmark", "distributed", "fly", "performance", "testing"]
+categories = ["command-line-utilities", "development-tools::profiling"]
+
+[[bin]]
+name = "fly-bench"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+reqwest = { version = "0.12", features = ["json"] }
+anyhow = "1.0"
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4"] }
+hdrhistogram = "7.5"
+governor = "0.8"
+nonzero_ext = "0.3"
+async-trait = "0.1"
+rand = "0.8"
+parking_lot = "0.12"
+axum = "0.8"
+base64 = "0.22"
+nix = { version = "0.29", features = ["signal"] }
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+futures = "0.3"
+shell-words = "1.1"
+rust-s3 = { version = "0.35", default-features = false, features = ["tokio-rustls-tls"] }
+sqlx = { version = "0.8", features = ["sqlite", "runtime-tokio-rustls", "migrate", "chrono", "uuid"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+flate2 = "1.0"
+tar = "0.4"
+regex = "1.10"
+tokio-stream = "0.1"
+reqwest-eventsource = "0.6"
+crossterm = "0.28"
+indicatif = "0.17"
+
+[dev-dependencies]
+tempfile = "3"
+wiremock = "0.6"
+tokio-test = "0.4"
+tower = { version = "0.5", features = ["util"] }

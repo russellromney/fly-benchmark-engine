@@ -1,0 +1,40 @@
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Results
+results/
+*.json
+*.csv
+
+# Fly.io
+.fly/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# Temporary
+tmp/
+temp/
+
+# Test fixtures
+tests/fixtures/go-server/server
+tests/fixtures/python-server/.venv/
+tests/fixtures/python-server/__pycache__/

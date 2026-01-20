@@ -1,0 +1,30 @@
+app = "fly-bench-test-pool-orchestrator"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATABASE_PATH = "/data/orchestrator.db"
+  RUNNERS_APP_NAME = "fly-bench-test-pool"
+
+[processes]
+  app = "/bin/sh -c \"fly-bench orchestrator -p 8080\""
+
+[mounts]
+  source = "orchestrator_data"
+  destination = "/data"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8080
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["http", "tls"]
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

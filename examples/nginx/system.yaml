@@ -1,0 +1,13 @@
+# System configuration for nginx benchmark
+name: nginx-benchmark
+image: nginx:alpine
+port: 80
+
+# Environment variables (optional for nginx)
+environment: {}
+
+# Health check configuration
+health_check:
+  path: /
+  interval_secs: 10
+  timeout_secs: 5

@@ -1,0 +1,17 @@
+# Litestream configuration for DST result replication
+# Replicates SQLite databases from /tmp/dst_*.db to Tigris S3
+
+dbs:
+  # Match any DST database in /tmp/
+  - path: /tmp/dst_*.db
+    replicas:
+      # Replicate to Tigris S3-compatible storage
+      - type: s3
+        bucket: ${LITESTREAM_BUCKET}
+        path: runs/${RUN_ID}/${MACHINE_ID}.db
+        endpoint: https://t3.storage.dev
+        access-key-id: ${AWS_ACCESS_KEY_ID}
+        secret-access-key: ${AWS_SECRET_ACCESS_KEY}
+        skip-verify: false
+        # Sync every 1 second for faster replication
+        sync-interval: 1s

@@ -1,0 +1,36 @@
+# Simple TCP Echo Server Benchmark
+# This workload tests a simple TCP echo server that returns whatever it receives
+#
+# To test with netcat echo server:
+#   nc -l 9999
+# Or use socat:
+#   socat -v TCP-LISTEN:9999,fork exec:'/bin/cat'
+#
+# Usage:
+#   fly-bench run --target localhost:9999 --workload examples/simple-tcp/workload.yaml
+
+protocol: tcp
+duration: 10s
+rate_per_client: 100
+connections_per_client: 5
+
+# Use newline framing for simple echo
+framing:
+  type: newline
+
+operations:
+  # Echo a simple message
+  - name: echo-hello
+    send: "HELLO\n"
+    expect: "HELLO\n"
+    weight: 40
+
+  # Echo a random message
+  - name: echo-random
+    send: "MSG-{{random:16}}\n"
+    weight: 40
+
+  # Send and don't validate response
+  - name: send-only
+    send: "FIRE-AND-FORGET\n"
+    weight: 20

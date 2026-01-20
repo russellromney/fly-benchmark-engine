@@ -1,0 +1,60 @@
+# Example pool configuration for fly-benchmark-engine
+#
+# A pool pre-provisions machines that can be reused across benchmark runs,
+# significantly reducing startup time (from ~60s to ~10s per run).
+#
+# Usage:
+#   fly-bench pool create --config examples/pool.yaml
+#   fly-bench pool list --config examples/pool.yaml
+#   fly-bench pool destroy --config examples/pool.yaml
+
+# Human-readable pool name
+name: dev-pool
+
+# Fly.io app name (created once, reused for all machines in the pool)
+# Must be unique within your Fly.io organization
+app: fly-bench-pool
+
+# Fly.io organization slug (default: personal)
+organization: personal
+
+# Default machine settings (applied to all machines unless overridden)
+defaults:
+  cpu: 1           # CPU cores (shared)
+  memory_mb: 256   # Memory in MB
+  auto_stop: true  # Fly auto-stops machines when idle
+  auto_start: true # Fly auto-starts machines on request
+
+# Machine specifications
+machines:
+  # Small machines in different regions (good for benchmark clients)
+  - name: iad-sm
+    region: iad    # Ashburn, Virginia (US East)
+
+  - name: fra-sm
+    region: fra    # Frankfurt, Germany (EU)
+
+  - name: nrt-sm
+    region: nrt    # Tokyo, Japan (Asia-Pacific)
+
+  # Medium machine for running servers (more CPU/memory)
+  - name: iad-md
+    region: iad
+    cpu: 2
+    memory_mb: 1024
+
+  # Large machine for heavy workloads
+  - name: iad-lg
+    region: iad
+    cpu: 4
+    memory_mb: 4096
+
+# Additional regions can be added as needed:
+#  - name: syd-sm
+#    region: syd    # Sydney, Australia
+#
+#  - name: gru-sm
+#    region: gru    # Sao Paulo, Brazil
+#
+#  - name: ord-sm
+#    region: ord    # Chicago, US Central
