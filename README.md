@@ -271,15 +271,30 @@ src/
 └── storage/          # Tigris S3 client
 ```
 
+## Testing
+
+```bash
+# Run all tests
+cargo test
+
+# Run with output
+cargo test -- --nocapture
+
+# Run specific module tests
+cargo test config::workload
+cargo test workload::tcp
+```
+
 ## Status
 
 - HTTP workload driver with rate limiting
+- TCP protocol support with configurable framing
 - Multi-region benchmarking
 - Pool-based machine management with leases
 - Configuration matrix with parallel execution
 - Variable substitution with defaults
 - SSE streaming for real-time metrics
-- 88 unit tests
+- 100+ unit tests
 
 See [CHANGELOG.md](./CHANGELOG.md) for version history.
 
